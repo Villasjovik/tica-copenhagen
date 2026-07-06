@@ -285,6 +285,15 @@ max-width:760px;margin-bottom:56px}
 .sp-grid>.sp-c:nth-child(2):not(:last-child){--sp-rot:0deg;--sp-base-y:-18px;animation-delay:0s;z-index:2}
 .sp-grid>.sp-c:last-child:not(:first-child):not(:nth-child(2)){--sp-rot:-12deg;--sp-base-y:14px;animation-delay:-5.5s}
 
+/* TWO-SPÅR — balanserad tvåkolumns-layout */
+.sp-grid.sp-grid-2{grid-template-columns:repeat(2,1fr);gap:28px;max-width:860px;margin-left:auto;margin-right:auto;perspective:1800px;perspective-origin:50% 45%}
+.sp-grid.sp-grid-2>.sp-c{padding:44px 38px}
+.sp-grid.sp-grid-2>.sp-c:first-child{--sp-rot:9deg;--sp-base-y:0px;animation-delay:-2.2s}
+.sp-grid.sp-grid-2>.sp-c:last-child{--sp-rot:-9deg;--sp-base-y:0px;animation-delay:-5.5s}
+@media(max-width:780px){
+  .sp-grid.sp-grid-2{grid-template-columns:1fr;perspective:none;max-width:520px}
+  .sp-grid.sp-grid-2>.sp-c:first-child,.sp-grid.sp-grid-2>.sp-c:last-child{--sp-rot:0deg;--sp-base-y:0px}
+}
 .sp-grid.sp-grid-3plus1{grid-template-columns:repeat(3,1fr);gap:22px;perspective-origin:50% 40%;row-gap:36px}
 .sp-grid.sp-grid-3plus1>.sp-c:nth-child(1){--sp-rot:12deg;--sp-base-y:14px;animation-delay:-2.2s}
 .sp-grid.sp-grid-3plus1>.sp-c:nth-child(2){--sp-rot:0deg;--sp-base-y:-18px;z-index:2;animation-delay:0s}
@@ -536,6 +545,9 @@ background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:
 @property --pb-float{syntax:'<length>';inherits:false;initial-value:0px}
 @property --pb-hover{syntax:'<length>';inherits:false;initial-value:0px}
 .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:52px;perspective:1800px;perspective-origin:50% 45%;max-width:760px;margin-left:auto;margin-right:auto}
+/* SINGLE-PAKET — ett centrerat, upprätt kort */
+.price-grid.price-grid-single{grid-template-columns:1fr;max-width:440px;perspective:none}
+.price-grid.price-grid-single>.pkg-col{--pb-rot:0deg!important;--pb-scale:1!important;--pb-base-y:0px!important}
 
 /* === PKG-COL — wraps green handle (pkg-boost) + price-box as one tilted stack === */
 .pkg-col{
@@ -603,17 +615,6 @@ box-shadow:
 .price-unit{font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--muted);display:block;margin-top:8px}
 .price-ribbon{position:absolute;top:0;left:36px;background:var(--gold);color:#1a1410;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:0 0 10px 10px;z-index:2}
 .ribbon-muted{background:rgba(212,168,75,.22);color:rgba(242,237,228,.7);letter-spacing:.18em}
-/* Ej tillgängligt-paket — grått, avstängt, ej klickbart */
-.ribbon-unavailable{background:rgba(120,120,120,.35);color:rgba(242,237,228,.72);letter-spacing:.16em}
-.pkg-col.pkg-disabled{--pb-scale:.9;pointer-events:none;cursor:default}
-.pkg-col.pkg-disabled .price-box-disabled{
-  filter:grayscale(1);opacity:.42;
-  border-color:rgba(160,160,160,.18);border-top-color:rgba(160,160,160,.28);
-  background:linear-gradient(145deg,rgba(140,140,140,.06) 0%,rgba(140,140,140,.02) 55%,rgba(140,140,140,.05) 100%);
-  box-shadow:0 24px 60px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04)}
-.pkg-col.pkg-disabled .price-box-disabled::before{opacity:0!important}
-.pkg-col.pkg-disabled:hover{--pb-hover:0px}
-.pkg-col.pkg-disabled:hover .price-box-disabled{border-color:rgba(160,160,160,.18);box-shadow:0 24px 60px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04)}
 .sec-sublead{max-width:580px;margin:-20px auto 48px;font-size:14px;line-height:1.75;color:var(--muted);text-align:center}
 @media(max-width:700px){.sec-sublead{font-size:13px;margin-bottom:36px}}
 
@@ -1146,46 +1147,24 @@ position:relative;overflow:hidden;transition:color .35s}
 <section id="sec-spar">
   <div class="sp-orb sp-orb-1" aria-hidden="true"></div>
   <div class="sp-inner">
-    <p class="sec-lbl rv">Fyra spår</p>
-    <h2 class="sec-h2 rv">Fyra vinklar på <em>samma entré</em> — dörrmattan ute och inne.</h2>
-    <div class="sp-grid sp-grid-3plus1">
+    <p class="sec-lbl rv">Två spår</p>
+    <h2 class="sec-h2 rv">Två sätt att lyfta <em>dörrmattan</em> — ute och inne.</h2>
+    <div class="sp-grid sp-grid-2">
 
       <div class="sp-c rv d1">
         <p class="sp-eyebrow">Spår 01</p>
-        <h3>Ute möter inne</h3>
-        <p class="sp-sub">Dörrmattan i DOT — utanför och innanför tröskeln</p>
-        <p class="sp-body">Berättelsen byggs kring dörrmattan i DOT som entréns röda tråd &mdash; den halkfria gummimattan ute vid tröskeln och samma mönster som mjuk detalj innanför dörren, i en ljus skandinavisk hall. Syftet är att visa hur en enda produkt binder ihop hemmets första intryck, ute och inne. Affärsmålet är att flytta Tica från praktisk pryl till inredningsbeslut i kundens ögon.</p>
-        <span class="sp-tag">Inredningsbeslut &middot; Premiumlyft &middot; Röd tråd</span>
+        <h3>Entrén som första intryck</h3>
+        <p class="sp-sub">Dörrmattan ute och inne — lyft fram inför en köpstark publik</p>
+        <p class="sp-body">Berättelsen byggs kring entrén som hemmets första intryck &mdash; dörrmattan ute vid tröskeln och samma omsorg innanför dörren, i en ljus skandinavisk hall. Syftet är att flytta Tica från praktisk pryl till ett inredningsbeslut, och lyfta fram det inför Villa&nbsp;Sjöviks 194&nbsp;000 följare &mdash; en köpstark inredningspublik ni inte når organiskt idag. Affärsmålet är räckvidd och status som gör entrén till ett medvetet val.</p>
+        <span class="sp-tag">Inredningsbeslut &middot; Ny räckvidd &middot; Första intryck</span>
       </div>
 
       <div class="sp-c rv d2">
         <p class="sp-eyebrow">Spår 02</p>
-        <h3>Namnet i kundvagnen</h3>
-        <p class="sp-sub">En bevisad bestseller till en publik ni inte når</p>
-        <p class="sp-body">Samma entré-berättelse ställer DOT-mattan &mdash; Ticas bevisade bestseller &mdash; i centrum och publiceras i Villa&nbsp;Sjöviks kanaler med en tydlig väg till er butik. Syftet är att nå långt utanför ert eget flöde: Villa&nbsp;Sjöviks 194&nbsp;000 inredningsintresserade är en publik ni inte når organiskt idag. Affärsmålet är trafik som konverterar på en produkt som redan bevisat att den säljer.</p>
-        <span class="sp-tag">Konvertering &middot; Ny räckvidd &middot; Bevisad säljare</span>
-      </div>
-
-      <div class="sp-c rv d3">
-        <p class="sp-eyebrow">Spår 03</p>
-        <h3>Det första intrycket</h3>
-        <p class="sp-sub">Status och känsla som motiverar priset</p>
-        <p class="sp-body">Samma entré vinklas mot känslan &mdash; hemmets första intryck, den detalj som får en hall att kännas genomtänkt. DOT-mattan blir ansiktet utåt i en ljus nordisk miljö som speglar er egen designvärld. Syftet är att ladda produkten med känsla och status; affärsmålet är en premiumpositionering som motiverar Ticas pris mot anonyma kokosmattor.</p>
-        <span class="sp-tag">Premiumposition &middot; Varumärke &middot; Differentiering</span>
-      </div>
-
-      <div class="sp-divider rv" aria-hidden="true"></div>
-
-      <div class="sp-c sp-wide rv d4">
-        <div class="sp-wide-grid">
-          <div>
-            <p class="sp-eyebrow">Spår 04</p>
-            <h3>Ert upplägg</h3>
-            <p class="sp-sub">Format helt efter er</p>
-          </div>
-          <p class="sp-body">Har ni en specifik produkt, färg eller lansering ni vill driva &mdash; exempelvis era nya Round Rugs, Stripes Horizontal eller en kommande höstkollektion &mdash; byggs kampanjen kring den i stället. Säg vad som ligger högst på er agenda just nu, så formas samarbetet efter det.</p>
-        </div>
-        <span class="sp-tag">Skräddarsytt &middot; Egen idé &middot; Kampanj</span>
+        <h3>Ert upplägg</h3>
+        <p class="sp-sub">Format helt efter er — och gärna er egen produkt</p>
+        <p class="sp-body">Har ni en specifik produkt, färg eller lansering ni hellre vill driva byggs samarbetet kring den i stället. Och känner ni att något annat ur ert sortiment är mer relevant att lyfta just nu &mdash; hör gärna av er, så blir det en förutsättningslös pratstund om vad som ligger högst på er agenda. Upplägget formas helt efter det.</p>
+        <span class="sp-tag">Skräddarsytt &middot; Egen idé &middot; Öppen dialog</span>
       </div>
 
     </div>
@@ -1233,10 +1212,10 @@ position:relative;overflow:hidden;transition:color .35s}
     <p class="sec-lbl rv">Investering</p>
     <h2 class="sec-h2 rv">Ett paket att bygga <em>berättelse och räckvidd.</em></h2>
 
-    <div class="price-grid">
+    <div class="price-grid price-grid-single">
 
       <!-- Startpaket -->
-      <div class="pkg-col rv d1" data-pkg-col="start">
+      <div class="pkg-col featured rv d1" data-pkg-col="start">
         <div class="pkg-boost" role="group" aria-pressed="false" data-pkg="start">
           <button type="button" class="pkg-boost-head" aria-pressed="false" aria-controls="pkg-boost-body-start" aria-label="Aktivera Meta-räckvidd för Startpaket">
             <span class="pkg-boost-switch" aria-hidden="true"></span>
@@ -1272,25 +1251,6 @@ position:relative;overflow:hidden;transition:color .35s}
             <p class="pi hi">1 video publicerad i Villa Sjöviks kanaler</p>
             <p class="pi hi">20 miljöbilder i autentisk hemmiljö</p>
             <p class="pi hi">1 story med direktlänk och CTA</p>
-            <p class="pi">Full nyttjanderätt till allt material</p>
-            <p class="pi">Styling, filmning och redigering ingår</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kampanjpaket (ej tillgängligt) -->
-      <div class="pkg-col pkg-disabled rv d2" data-pkg-col="season" aria-disabled="true">
-        <div class="price-box price-box-disabled rv" data-pkg-box="season">
-          <span class="price-ribbon ribbon-unavailable">Ej tillgängligt</span>
-          <h3 class="price-title">Kampanjpaket</h3>
-          <p class="price-sub">3 videor &middot; 6 stories med CTA &middot; 30 miljöbilder</p>
-          <p class="price-total-lbl">Pris</p>
-          <p class="price-total">39 000</p>
-          <span class="price-unit">SEK &middot; exkl. moms</span>
-          <div class="price-includes">
-            <p class="pi">3 videor publicerade i Villa Sjöviks kanaler</p>
-            <p class="pi">6 stories med direktlänk och CTA</p>
-            <p class="pi">30 miljöbilder i autentisk hemmiljö</p>
             <p class="pi">Full nyttjanderätt till allt material</p>
             <p class="pi">Styling, filmning och redigering ingår</p>
           </div>
@@ -1563,7 +1523,7 @@ if(spotSec){
   const mqEl=document.getElementById('sec-mq');
   const sections=[
     {id:'sec-hero',label:'Intro',scrollTo:()=>0},
-    {id:'sec-spar',label:'Fyra spår',
+    {id:'sec-spar',label:'Två spår',
       scrollTo:()=>mqEl?(mqEl.getBoundingClientRect().top+window.scrollY-90):document.getElementById('sec-spar').getBoundingClientRect().top+window.scrollY-30,
       trackStart:()=>mqEl?(mqEl.getBoundingClientRect().top+window.scrollY):document.getElementById('sec-spar').getBoundingClientRect().top+window.scrollY
     },
@@ -2089,12 +2049,11 @@ if(spotSec){
 
   // Initial render
   refreshCard('start');
-  refreshCard('season');
 })();
 
-/* META-RÄCKVIDD AUTO-AKTIVERING — Kampanjpaket (featured) togglar ON automatiskt
+/* META-RÄCKVIDD AUTO-AKTIVERING — Startpaket (featured) togglar ON automatiskt
    när investerings-sektionen står stilla i view en kort stund, visas ett par
-   sekunder och stängs sedan av igen → tillbaka till Kampanjpaketets originalpris. */
+   sekunder och stängs sedan av igen → tillbaka till Startpaketets originalpris. */
 (function(){
   const sec=document.getElementById('sec-pr');
   const btn=document.querySelector('.pkg-col.featured .pkg-boost-head');
